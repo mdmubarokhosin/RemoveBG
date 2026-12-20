@@ -1,0 +1,31 @@
+{
+  "name": "removebg",
+  "version": "1.0.0",
+  "description": "Free background remover website: on-device AI background remover page (/removebg) plus a full design editor built with CE.SDK — 100% local, no paid APIs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:syntax": "tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cesdk/cesdk-js": "^1.88.0",
+    "@cesdk/engine": "^1.88.0",
+    "@imgly/background-removal": "1.7.0",
+    "@imgly/plugin-background-removal-web": "^1.88.0",
+    "heic2any": "0.0.4",
+    "jszip": "3.10.1",
+    "onnxruntime-web": "1.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.0",
+    "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

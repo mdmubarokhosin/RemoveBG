@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Free Image Background Remover | Remove BG from Image for Free</title>
+    <meta name="description" content="Remove the background from images online for free. 100% on-device AI — no sign-up, no uploads, no watermark. Batch processing, transparent PNG export and a precision brush editor." />
+    <meta name="theme-color" content="#f6f5f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Online Free Image Background Remover | Remove BG from Image for Free" />
+    <meta property="og:description" content="Free online background remover that runs entirely in your browser. Private, unlimited and watermark-free cutouts." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="brushCursor" class="brush-cursor erase" style="display:none"></div>
+    <header>
+        <div class="brand">
+            <a class="logo" href="#">
+                <span class="logo-mark">
+                    <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+                </span>
+                Erase
+            </a>
+            <span class="chip">FREE · BATCH</span>
+        </div>
+        <nav class="header-nav">
+            <a class="header-link" onclick="openModal('privacyModal')">Privacy</a>
+            <a class="header-link" onclick="openModal('tosModal')">Terms</a>
+            <a class="header-link" href="/">Open design editor</a>
+        </nav>
+        <div class="header-actions">
+            <button class="btn btn-ghost" type="button" onclick="openModal('historyModal')">History</button>
+            
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <span class="hero-badge"><i></i>Runs in your browser · no sign-up · no uploads</span>
+            <h1>Remove the background,<em>keep what matters.</em></h1>
+            <p>Drop in one photo or a whole folder. Get clean cutouts with crisp edges, then export on a transparent, solid, or studio background.</p>
+        </div>
+
+        <div class="workspace">
+            <div class="layout">
+
+                <!-- ── Cutout settings ── -->
+                <aside class="panel" id="settingsPanel" aria-label="Cutout settings">
+                    <div class="panel-title">Cutout settings <small id="subjectState">AUTO</small></div>
+
+                    <div class="field">
+                        <div class="field-label"><span>Subject</span></div>
+                        <div class="opt-grid">
+                            <button type="button" class="opt" data-bridge="subjectTuning" data-value="person" data-toggle="auto">
+                                <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span>
+                                <b>Person &amp; hair</b><span class="d">Portraits, fine strands</span>
+                            </button>
+                            <button type="button" class="opt" data-bridge="subjectTuning" data-value="product" data-toggle="auto">
+                                <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
+                                <b>Product</b><span class="d">Hard edges, shadows</span>
+                            </button>
+                            <button type="button" class="opt" data-bridge="subjectTuning" data-value="animal" data-toggle="auto">
+                                <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+                                <b>Animal &amp; fur</b><span class="d">Soft, fuzzy outlines</span>
+                            </button>
+                            <button type="button" class="opt" data-bridge="subjectTuning" data-value="logo" data-toggle="auto">
+                                <span class="opt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
+                                <b>Logo / text</b><span class="d">Flat graphics, type</span>
+                            </button>
+                        </div>
+                        <select id="subjectTuning" title="Subject-Specific Tuning">
+                            <option value="auto">Auto Mode</option>
+                            <option value="person">Person & Hair</option>
+                            <option value="product">Product Shot</option>
+                            <option value="animal">Animal & Fur</option>
+                            <option value="logo">Logo / Text</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="qualityStrip">
+                        <div class="field-label"><span>Quality</span><span id="qualityPx">1024px</span></div>
+                        <div class="segmented">
+                            <button class="seg quality-btn active" data-quality="ultra" id="qualityUltraBtn" type="button" title="Native 1024px + Edge Anti-aliasing + Halo Removal">Ultra HD</button>
+                            <button class="seg quality-btn" data-quality="fast" id="qualityFastBtn" type="button" title="768px, smooth edges">Fast</button>
+                            <button class="seg quality-btn" data-quality="draft" id="qualityDraftBtn" type="button" title="Lowest resolution, quickest preview">Draft</button>
+                        </div>
+                        <p class="field-note" id="qualityNote">Crisp edges and halo removal are on for Ultra HD.</p>
+                    </div>
+
+                    <div class="field">
+                        <div class="field-label"><span>Run at once</span></div>
+                        <div class="segmented">
+                            <button type="button" class="seg" data-bridge="concurrencyLimit" data-value="1">1 photo</button>
+                            <button type="button" class="seg" data-bridge="concurrencyLimit" data-value="2">2</button>
+                            <button type="button" class="seg" data-bridge="concurrencyLimit" data-value="3">3</button>
+                        </div>
+                        <select id="concurrencyLimit" title="Parallel Worker Jobs">
+                            <option value="1">1 Job</option>
+                            <option value="2" selected>2 Parallel</option>
+                            <option value="3">3 Parallel</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- ── Canvas ── -->
+                <section class="canvas" id="canvasCard" aria-label="Canvas">
+                    <div class="canvas-bar">
+                        <div class="active-photo-bar" id="activePhotoBar">
+                            <span class="active-photo-title" id="activePhotoLabel"><strong id="activePhotoName" style="font-weight:inherit">No photo selected</strong></span>
+                            <span id="activePhotoCount"></span>
+                        </div>
+                        <div class="canvas-chips">
+                            <button type="button" class="chip active" id="compareToggleBtn" title="Toggle slider compare / side by side">COMPARE</button>
+                            <button class="chip" id="fullResToggleBtn" type="button" title="View at 100% native resolution">1:1</button>
+                            <button type="button" class="chip" id="compareFitBtn" title="Reset divider">FIT</button>
+                        </div>
+                    </div>
+
+                    <label class="drop-zone" id="dropZone">
+                        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/heic,image/heif,.heic,.heif" multiple>
+                        <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none">
+                        <div class="drop-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+                        </div>
+                        <div class="drop-text-wrap">
+                            <h3 id="dropTitle">Drop photos here</h3>
+                            <p id="dropSubtitle">or paste from your clipboard with Ctrl + V. Add as many as you like.</p>
+                        </div>
+                        <div class="drop-actions">
+                            <span class="btn btn-accent">Browse files</span>
+                            <button type="button" class="btn btn-secondary" id="addFolderBtn">Add a folder</button>
+                        </div>
+                        <div class="formats">
+                            <span class="chip">PNG</span><span class="chip">JPEG</span><span class="chip">WEBP</span><span class="chip">GIF</span><span class="chip">HEIC</span>
+                        </div>
+                    </label>
+
+                    <div class="status-bar" id="statusBar">
+                        <div class="spinner" id="spinner"></div>
+                        <div class="status-dot" id="statusDot" style="display:none"></div>
+                        <span id="statusText">Analyzing image...</span>
+                        <div class="progress-track" id="progressTrack" style="display:none">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="preview-panel" id="previewPanel">
+                        <div class="preview-card">
+                            <div class="preview-label">
+                                <span>ORIGINAL <span id="origSize"></span></span>
+                            </div>
+                            <div class="preview-img-wrap"><img id="origImg" src="" alt="Original"></div>
+                        </div>
+                        <div class="preview-card">
+                            <div class="preview-label">
+                                <span>RESULT <span id="resultSize">processing...</span></span>
+                            </div>
+                            <div class="preview-img-wrap checkerboard" id="resultImgWrap"><img id="resultImg" src="" alt="Result"></div>
+                        </div>
+                        <div class="cmp-handle" id="cmpHandle" role="separator" aria-label="Compare divider"></div>
+                    </div>
+
+                    <canvas id="exportCanvas" class="canvas-export-hidden"></canvas>
+
+                    <div class="editor-panel" id="editorPanel" style="display:none">
+                        <div class="editor-header">
+                            <div class="editor-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                                Brush editor
+                            </div>
+                            <p class="editor-hint">Paint over areas to <span class="hint-erase">erase</span> or <span class="hint-restore">restore</span>. Changes preview live.</p>
+                        </div>
+                        <div class="brush-toolbar" id="brushToolbar">
+                            <div class="tool-group">
+                                <span class="tool-label">Mode</span>
+                                <div class="mode-buttons">
+                                    <button class="mode-btn active" id="eraseBtn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16l10-10 7 7-2.5 2.5" /><path d="M6.0 11.0 l7 7" /></svg>
+                                        Erase
+                                    </button>
+                                    <button class="mode-btn" id="restoreBtn">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2s10 4.5 10 10" /><polyline points="12 6 12 12 16 14" /><path d="M20 21v-6h-6" /></svg>
+                                        Restore
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="tool-group">
+                                <span class="tool-label">Size: <strong id="brushSizeVal">28px</strong></span>
+                                <input type="range" id="brushSize" min="4" max="120" value="28" class="tool-slider">
+                            </div>
+                            <div class="tool-group">
+                                <span class="tool-label">Hardness: <strong id="brushHardnessVal">50%</strong></span>
+                                <input type="range" id="brushHardness" min="0" max="100" value="50" class="tool-slider">
+                            </div>
+                            <div class="tool-group">
+                                <span class="tool-label">Zoom</span>
+                                <div class="mode-buttons">
+                                    <button class="mode-btn" id="zoom50Btn" type="button">50%</button>
+                                    <button class="mode-btn" id="zoom100Btn" type="button">100%</button>
+                                    <button class="mode-btn" id="zoom200Btn" type="button">200%</button>
+                                    <button class="mode-btn" id="zoomFitBtn" type="button">Fit</button>
+                                </div>
+                            </div>
+                            <div class="tool-group">
+                                <span class="tool-label">History</span>
+                                <div class="mode-buttons">
+                                    <button class="mode-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>Undo</button>
+                                    <button class="mode-btn" id="redoBtn" title="Redo (Ctrl+Y)" disabled>Redo</button>
+                                </div>
+                            </div>
+                            <div class="tool-group tool-actions">
+                                <button class="btn btn-primary btn-sm" id="applyBrushBtn">Apply edits</button>
+                                <button class="btn btn-secondary btn-sm" id="clearBrushBtn">Clear strokes</button>
+                                <button class="btn btn-secondary btn-sm" id="resetCutoutBtn">Reset</button>
+                            </div>
+                        </div>
+                        <div class="editor-canvas-wrap" id="editorCanvasWrap">
+                            <canvas id="editorCanvas"></canvas>
+                            <canvas id="brushCanvas" class="brush-overlay"></canvas>
+                        </div>
+                        <p class="editor-tip">Tip: use a small hard brush for sharp edges, a large soft brush for smooth areas. Scroll or use buttons to zoom, hold Spacebar to pan.</p>
+                    </div>
+
+                    <div class="privacy-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span>Processed on your device. Photos never leave your browser.</span>
+                    </div>
+                </section>
+
+                <!-- ── Export ── -->
+                <aside class="panel" id="exportPanel" aria-label="Export">
+                    <div class="panel-title">Export</div>
+
+                    <div class="studio-panel" id="studioPanel">
+                        <div class="field">
+                            <div class="field-label"><span>Format</span></div>
+                            <div class="segmented">
+                                <button type="button" class="seg" data-bridge="exportFormat" data-value="image/png">PNG</button>
+                                <button type="button" class="seg" data-bridge="exportFormat" data-value="image/webp">WebP</button>
+                                <button type="button" class="seg" data-bridge="exportFormat" data-value="image/jpeg">JPEG</button>
+                            </div>
+                            <p class="field-note" id="formatNote">Lossless with a transparent background.</p>
+                            <select id="exportFormat">
+                                <option value="image/png">PNG (Lossless Transparent)</option>
+                                <option value="image/webp">WebP (Compact Transparent)</option>
+                                <option value="image/jpeg">JPEG (Solid Background)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label"><span>Background</span></div>
+                            <div class="swatches">
+                                <button type="button" class="bgopt" data-bridge="bgType" data-value="transparent"><span class="ring"><span class="sw sw-clear"></span></span>Clear</button>
+                                <button type="button" class="bgopt" data-bridge="bgType" data-value="color"><span class="ring"><span class="sw sw-solid"></span></span>Solid</button>
+                                <button type="button" class="bgopt" data-bridge="bgType" data-value="gradient"><span class="ring"><span class="sw sw-studio"></span></span>Studio</button>
+                                <button type="button" class="bgopt" data-bridge="bgType" data-value="blur"><span class="ring"><span class="sw sw-blur"></span></span>Blur</button>
+                                <button type="button" class="bgopt" data-bridge="bgType" data-value="custom"><span class="ring"><span class="sw sw-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span></span>Image</button>
+                            </div>
+                            <select id="bgType">
+                                <option value="transparent">Transparent (Checkerboard)</option>
+                                <option value="color">Solid Color</option>
+                                <option value="gradient">Studio Gradient</option>
+                                <option value="blur">Blurred Original</option>
+                                <option value="custom">Custom Image</option>
+                            </select>
+                            <div id="bgColorControls" class="sub-controls" style="display:none; flex-direction:column;">
+                                <input type="color" id="bgColorPicker" class="studio-color" value="#ffffff">
+                                <div class="color-swatches">
+                                    <button type="button" class="swatch-btn" data-color="#ffffff" style="background:#ffffff" title="White"></button>
+                                    <button type="button" class="swatch-btn" data-color="#14130f" style="background:#14130f" title="Ink"></button>
+                                    <button type="button" class="swatch-btn" data-color="#f1efea" style="background:#f1efea" title="Stone"></button>
+                                    <button type="button" class="swatch-btn" data-color="#e2e8f0" style="background:#e2e8f0" title="Studio Gray"></button>
+                                    <button type="button" class="swatch-btn" data-color="#e9a77f" style="background:#e9a77f" title="Peach"></button>
+                                    <button type="button" class="swatch-btn" data-color="#4f46e5" style="background:#4f46e5" title="Indigo"></button>
+                                </div>
+                            </div>
+                            <div id="bgCustomControls" class="sub-controls" style="display:none; align-items:center; gap:8px;">
+                                <label for="bgImageFile" class="btn btn-secondary btn-xs" style="cursor:pointer;">Select image</label>
+                                <input type="file" id="bgImageFile" accept="image/*" style="display:none;">
+                                <span id="bgCustomName" class="field-note" style="max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">None</span>
+                            </div>
+                            <div id="bgBlurControls" style="display:none"></div>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label"><span>Studio presets</span><span id="presetName">Warm studio</span></div>
+                            <div class="dots">
+                                <button type="button" class="dot" data-bridge="bgGradientSelect" data-value="warm" data-also="bgType=gradient" title="Warm studio" style="background:linear-gradient(180deg,#f7d9c4,#e9a77f)"></button>
+                                <button type="button" class="dot" data-bridge="bgGradientSelect" data-value="clean" data-also="bgType=gradient" title="Clean studio" style="background:linear-gradient(180deg,#ffffff,#cbd5e1)"></button>
+                                <button type="button" class="dot" data-bridge="bgGradientSelect" data-value="editorial" data-also="bgType=gradient" title="Editorial dusk" style="background:linear-gradient(180deg,#8b5cf6,#2e1065)"></button>
+                                <button type="button" class="dot" data-bridge="bgGradientSelect" data-value="sage" data-also="bgType=gradient" title="Soft sage" style="background:linear-gradient(180deg,#d5e5da,#a8c5b0)"></button>
+                                <button type="button" class="dot" data-bridge="bgGradientSelect" data-value="sand" data-also="bgType=gradient" title="Sandstone" style="background:linear-gradient(180deg,#e6d3bd,#c9a37e)"></button>
+                            </div>
+                            <select id="bgGradientSelect">
+                                <option value="warm">Warm Studio</option>
+                                <option value="clean">Clean Studio</option>
+                                <option value="editorial">Editorial Dusk</option>
+                                <option value="sage">Soft Sage</option>
+                                <option value="sand">Sandstone</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label"><span>Edges</span></div>
+                            <div class="slider-row">
+                                <div class="slider-head"><span>Background blur</span><strong id="blurRadiusVal">15px</strong></div>
+                                <input type="range" id="blurRadiusSlider" min="5" max="40" value="15" class="tool-slider">
+                            </div>
+                            <div class="slider-row">
+                                <div class="slider-head"><span>Edge feather</span><strong id="edgeFeatherVal">0px</strong></div>
+                                <input type="range" id="edgeFeatherSlider" min="0" max="10" value="0" class="tool-slider">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label"><span>Shadow</span></div>
+                            <div class="segmented">
+                                <button type="button" class="seg" data-bridge="shadowType" data-value="none">None</button>
+                                <button type="button" class="seg" data-bridge="shadowType" data-value="drop">Drop</button>
+                                <button type="button" class="seg" data-bridge="shadowType" data-value="floor">Floor</button>
+                            </div>
+                            <select id="shadowType">
+                                <option value="none">None</option>
+                                <option value="drop">Drop Shadow</option>
+                                <option value="floor">Contact Floor Shadow</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="actions" id="actions">
+                        <a class="btn btn-primary" id="downloadBtn" download="erased.png">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                            <span id="downloadLabel">Download PNG</span>
+                        </a>
+                        <button class="btn btn-secondary" id="copyBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                            Copy to clipboard
+                        </button>
+                        <div class="actions-sub">
+                            <button class="btn btn-ghost btn-sm" id="editToggleBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+                                Edit with brush
+                            </button>
+                            <button class="btn btn-ghost btn-sm" id="newBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-3.51" /></svg>
+                                New batch
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- ── Batch ── -->
+            <div class="batch-wrap">
+                <div class="batch-bar" id="batchBar">
+                    <div class="batch-info">
+                        <b>Batch</b>
+                        <span class="batch-meta"><span id="batchQueueState">0 / 0 done</span> · <span id="batchSummaryText">Ready</span></span>
+                        <span class="batch-counter" id="batchCounter">0 photos</span>
+                    </div>
+                    <div class="batch-gallery-wrap" id="batchGalleryWrap">
+                        <div class="batch-placeholders"><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="batch-gallery" id="batchGallery"></div>
+                        <span class="batch-hint hint-idle">Your photos line up here. Click one to view and refine it.</span>
+                        <span class="batch-hint hint-live">Click a photo to view and refine it.</span>
+                    </div>
+                    <div class="batch-actions">
+                        <label class="btn btn-ghost btn-sm" for="folderInput" style="cursor:pointer">Folder</label>
+                        <button class="btn btn-ghost" id="clearAllBtn" type="button">Clear all</button>
+                        <button class="btn btn-primary" id="downloadAllBtn" disabled style="opacity:0.35; cursor:not-allowed;">Download all (.zip)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <span>Runs locally · no uploads · no tracking</span>
+            <span>·</span>
+            <a class="credit" href="https://github.com/dk201105" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                <span>Made by: <strong>dk201105</strong></span>
+            </a>
+        </div>
+        <div class="footer-nav">
+            <a class="footer-link" onclick="openModal('privacyModal')">Privacy</a>
+            <a class="footer-link" onclick="openModal('tosModal')">Terms</a>
+            <a class="footer-link" href="/">Design editor</a>
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Data Retention & Privacy Policy</h2>
+                <button class="modal-close" onclick="closeModal('privacyModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>100% Client-Side Processing Guarantee</strong></p>
+                <p>When using Erase with the default local engine, your images are decoded, segmented, and refined entirely inside your browser using WebGPU and WebAssembly. <strong>Zero bytes of image data leave your device.</strong></p>
+                
+                <p><strong>0-Second Data Retention</strong><br>
+                Because photos are processed in local memory, no temporary files or thumbnails are ever stored on any remote server. Once you close or reload the browser tab, in-memory image allocations are discarded.</p>
+
+                <p><strong>Zero AI Model Training</strong><br>
+                Your photos are never viewed, collected, logged, or used to train, test, or fine-tune machine learning models.</p>
+
+                <p><strong>Local Storage and History</strong><br>
+                If you use the optional "History" drawer, thumbnails are saved strictly within your browser's private IndexedDB sandbox on your personal device. You can clear this storage at any time with a single click.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div class="modal-overlay" id="tosModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms of Service</h2>
+                <button class="modal-close" onclick="closeModal('tosModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p><strong>1. Acceptance of Terms</strong><br>
+                By accessing or using Erase, you agree to be bound by these Terms of Service.</p>
+
+                <p><strong>2. Software License and Client Execution</strong><br>
+                Erase provides browser-based image segmentation software. You are granted a free, non-exclusive license to use the web application for personal, editorial, and commercial purposes.</p>
+
+                <p><strong>3. Intellectual Property and Content Ownership</strong><br>
+                You retain 100% full ownership and all copyright rights to any images you process. Erase claims no intellectual property, license, or rights in or to your uploaded assets or exported cutouts.</p>
+
+                <p><strong>4. Acceptable Use</strong><br>
+                You agree not to use the service for any unlawful activities or to process images that violate applicable local or international laws.</p>
+
+                <p><strong>5. Disclaimer of Warranties</strong><br>
+                The software is provided on an "as is" and "as available" basis without warranties of any kind, either express or implied.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Saved Local History</h2>
+                <button class="modal-close" onclick="closeModal('historyModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <p style="font-size:0.85rem; color:var(--ink-muted); margin:0;">Cutouts saved in your browser's local IndexedDB for quick recovery.</p>
+                    <button class="btn btn-secondary btn-xs" id="clearHistoryBtn" onclick="clearAllHistory()">Clear history</button>
+                </div>
+                <div id="historyContainer" style="margin-top:0.5rem;">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1:1 Full-Resolution Inspector Modal -->
+    <div class="modal-overlay" id="fullResModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="fullResTitle">1:1 Native Resolution Inspection</h2>
+                <button class="modal-close" onclick="closeModal('fullResModal')">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:0.82rem; color:var(--ink-muted); margin:0;">Inspecting pixel-for-pixel at 100% native unscaled source dimensions. Scroll or pan to inspect hair strands and boundaries.</p>
+                <div class="fullres-preview-wrap" id="fullResWrap">
+                    <img id="fullResImg" src="" alt="Full resolution inspection">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <noscript>
+      <p style="padding:2rem;text-align:center;">This free background remover needs JavaScript to run. Please enable JavaScript and reload the page.</p>
+    </noscript>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
